@@ -28,6 +28,15 @@ public:
             player2_->SetPosition(pos);
         }
     }
+    Vector2 GetPosition(PlayerId player_id) const {
+        if(player_id == PlayerId::P1 && player1_) {
+            return player1_->GetPosition();
+        }
+        else if(player_id == PlayerId::P2 && player2_) {
+            return player2_->GetPosition();
+        }
+        return Vector2{0.f, 0.f};
+    }
     void OnUpdate(float delta) {
         if(!player1_ && !player2_) return;
         player1_->OnUpdate(delta);

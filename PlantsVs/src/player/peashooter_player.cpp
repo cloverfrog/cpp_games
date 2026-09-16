@@ -11,6 +11,8 @@ PeashooterPlayer::PeashooterPlayer() {
     animation_run_right_.Init(GetResourceManager().GetAtlas("atlas_peashooter_run_right"), 75);
 
     current_animation_ = &animation_idle_right_;
+
+    size_ = {96.f, 96.f};
 }
 
 void PeashooterPlayer::OnUpdate(float delta) {
