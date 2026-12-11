@@ -13,6 +13,10 @@ void Player::OnUpdate(float delta) {
     }
 
     current_animation_->OnUpdate(delta);
+
+    velocity_.x = static_cast<float>(direction) * kDefaultRunVelocity;
+    velocity_.y += kGravity * delta;
+    position_ += velocity_ * delta;
 }
 
 void Player::OnDraw() const {

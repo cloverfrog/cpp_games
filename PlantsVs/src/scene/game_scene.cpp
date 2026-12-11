@@ -21,7 +21,18 @@ void GameScene::OnEnter() {
 }
 
 void GameScene::OnUpdate(float delta) {
+    Vector2 pos_player1_last = player_manager_.GetPosition(PlayerId::P1);
+    Vector2 pos_player2_last = player_manager_.GetPosition(PlayerId::P2);
+
     player_manager_.OnUpdate(delta);
+
+    Vector2 pos_player1 = player_manager_.GetPosition(PlayerId::P1);
+    Vector2 pos_player2 = player_manager_.GetPosition(PlayerId::P2);
+
+    for(const Platform& platform : platform_list_) {
+        const Platform::CollisionShape& platform_shape = platform.GetCollisionShape();
+        bool is_player1_collide_x = 
+    }
 }
 
 void GameScene::OnDraw() const {

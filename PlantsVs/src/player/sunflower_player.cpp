@@ -11,6 +11,8 @@ SunflowerPlayer::SunflowerPlayer() {
     animation_run_right_.Init(GetResourceManager().GetAtlas("atlas_sunflower_run_right"), 75);
 
     current_animation_ = &animation_idle_right_;
+
+    size_ = {96.f, 96.f};
 }
 
 void SunflowerPlayer::OnUpdate(float delta) {
