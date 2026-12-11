@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
-project(Hollow)
+project(HollowKatana)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -15,11 +15,11 @@ set_target_properties(easyx PROPERTIES
 
 include_directories(src)
 
-add_executable(Hollow
+add_executable(HollowKatana
     src/main.cpp
 )
 
-target_link_libraries(Hollow
+target_link_libraries(HollowKatana
     PRIVATE 
         easyx
         winmm
