@@ -1,6 +1,6 @@
 ## 所需工具
 
-vscode+gcc+make
+vscode+gcc+make+cmake
 
 ## eaysx
 
@@ -27,6 +27,9 @@ vscode+gcc+make
 写好 Cmake 后，调用
 
 ```bash
-cmake -S . -B build -G "Unix Makefiles"
-make -C build
+# cmake -S . -B build -G "Unix Makefiles"
+# make -C build
+
+cmake -G Ninja -S . -B build
+cmake --build build
 ```

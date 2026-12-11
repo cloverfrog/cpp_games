@@ -106,9 +106,9 @@ void SelectorScene::OnDraw() const {
     putimage(0, 0, GetResourceManager().GetImage("img_selector_background"));
 
     // »æÖÆ¹ö¶¯±³¾°
-    putimage_alpha(img_p1_selector_background, selector_background_scroll_offset_ - SCROLL_WIDTH, 0, 0, 0, SCROLL_WIDTH - selector_background_scroll_offset_, 0);
+    putimage_alpha(img_p1_selector_background, selector_background_scroll_offset_ - SCROLL_WIDTH, 0, 0, 0, SCROLL_WIDTH, 0);
     putimage_alpha(img_p1_selector_background, selector_background_scroll_offset_, 0, 0, 0, SCROLL_WIDTH - selector_background_scroll_offset_, 0);
-    putimage_alpha(img_p2_selector_background, getwidth() - selector_background_scroll_offset_, 0, 0, 0, SCROLL_WIDTH - selector_background_scroll_offset_, 0);
+    putimage_alpha(img_p2_selector_background, getwidth() - selector_background_scroll_offset_, 0, 0, 0, SCROLL_WIDTH, 0);
     putimage_alpha(img_p2_selector_background, getwidth() - SCROLL_WIDTH , 0, selector_background_scroll_offset_, 0, SCROLL_WIDTH - selector_background_scroll_offset_, 0);
 
     putimage_alpha_center(GetResourceManager().GetImage("img_VS"), pos_img_VS.x, pos_img_VS.y);
