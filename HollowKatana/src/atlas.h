@@ -14,10 +14,11 @@ public:
 
     void load(LPCTSTR path_template, size_t num) {
         img_list_.clear();
-        img_list_.resize(num, std::make_shared<IMAGE>());
+        img_list_.resize(num);
 
         TCHAR path_file[256];
         for (size_t i = 0; i < num; ++i) {
+            img_list_[i] = std::make_shared<IMAGE>();
             _stprintf_s(path_file, path_template, i + 1);
             loadimage(img_list_[i].get(), path_file);
         }
