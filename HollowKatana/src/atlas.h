@@ -33,11 +33,11 @@ public:
     }
 
     std::shared_ptr<IMAGE> getImage(size_t idx) const{
-        if (idx < 0 || idx >= img_list_.size()) return nullptr;
+        if (idx >= img_list_.size()) return nullptr;
         return img_list_[idx];
     }
 
-    void addImage(std::unique_ptr<IMAGE> img) {
+    void addImage(std::shared_ptr<IMAGE> img) {
         img_list_.push_back(std::move(img));
     }
 private:

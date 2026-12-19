@@ -8,6 +8,7 @@
 #include "graphics.h"
 
 #include "base/singleton.h"
+#include "util.h"
 #include "atlas.h"
 
 namespace HollowKatana {
@@ -16,11 +17,11 @@ class ResourcesManager : public Singleton<ResourcesManager> {
 public:
     void load();
 
-    Atlas& findAtlas(const std::string& id) const;
+    std::shared_ptr<Atlas> findAtlas(const std::string& id) const;
     std::shared_ptr<IMAGE> findImage(const std::string& id) const;
 private:
     std::unordered_map<std::string, std::shared_ptr<IMAGE>> image_pool_;
-    std::unordered_map<std::string, Atlas> atlas_pool_;
+    std::unordered_map<std::string, std::shared_ptr<Atlas>> atlas_pool_;
 private:
     ResourcesManager() = default;
     ~ResourcesManager() = default;

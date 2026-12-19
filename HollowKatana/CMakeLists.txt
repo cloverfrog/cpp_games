@@ -28,7 +28,7 @@ add_executable(HollowKatana
     # src/manager/bullet_time_manager.cpp
     # src/manager/character_manager.cpp
     # src/manager/collision_manager.cpp
-    # src/manager/resources_manager.cpp
+    src/manager/resources_manager.cpp
 
     # src/state_machine/state_machine.cpp
     # src/state_machine/state_node/enemy_state_node.cpp

@@ -6,6 +6,7 @@
 #include "timer.h"
 #include "vector2.h"
 #include "animation.h"
+#include "manager/resources_manager.h"
 
 constexpr int WIDTH = 1280;
 constexpr int HEIGHT = 720;
@@ -18,10 +19,16 @@ int main() {
     BeginBatchDraw();
     timeBeginPeriod(1);
 
-    std::shared_ptr<IMAGE> image = std::make_shared<IMAGE>();
-    loadimage(image.get(), _T("resources/player/dead.png"));
-
-    putimage(0, 0, image.get());
+    try {
+        HollowKatana::ResourcesManager::getInstance().load();
+    } catch (const std::exception& e) {
+        std::cerr << "Error loading resources: " << e.what() << std::endl;
+        return -1;
+    } catch (...) {
+        std::cerr << "Unknown error occurred while loading resources." << std::endl;
+        return -1;
+    }
+    
 
     HollowKatana::Animation animation;
     animation.setInterval(500.0f);
@@ -31,7 +38,7 @@ int main() {
     });
     HollowKatana::Vector2 position(100.0f, 100.0f);    
     animation.setPosition(position);
-    animation.addFrame(image, 6);
+    animation.addFrame(HollowKatana::ResourcesManager::getInstance().findImage("player_dead_right"), 6);
     animation.reset();
 
     auto last_time = std::chrono::steady_clock::now();
