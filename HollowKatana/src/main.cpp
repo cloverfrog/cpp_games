@@ -1,63 +1,79 @@
 #include <iostream>
 #include <chrono>
+#include <thread>
 
 #include "graphics.h"
 
 #include "timer.h"
 #include "vector2.h"
+#include "util.h"
 #include "animation.h"
 #include "manager/resources_manager.h"
 
+using namespace std::chrono;
+using namespace HollowKatana;
+
 constexpr int WIDTH = 1280;
 constexpr int HEIGHT = 720;
-constexpr int FPS = 60;
-constexpr int FRAME_INTERVAL_US = static_cast<int>(1000'000.0 / FPS);
+constexpr int FPS = 144;
+
+static void drawBackground() {
+    auto img_background = ResourcesManager::getInstance().findImage("background");
+    static Rect rect_dst = {
+        (getwidth() - img_background->getwidth()) / 2,
+        (getheight() - img_background->getheight()) / 2,
+        img_background->getwidth(),
+        img_background->getheight()
+    };
+    putimage_ex(img_background.get(), &rect_dst);
+}
 
 int main() {
-    //测试animation类
-    initgraph(WIDTH, HEIGHT);
-    BeginBatchDraw();
-    timeBeginPeriod(1);
+
+    HWND hwnd = initgraph(WIDTH, HEIGHT);
+    SetWindowText(hwnd, _T("Hollow Katana"));
 
     try {
-        HollowKatana::ResourcesManager::getInstance().load();
+        ResourcesManager::getInstance().load();
     } catch (const std::exception& e) {
-        std::cerr << "Error loading resources: " << e.what() << std::endl;
-        return -1;
-    } catch (...) {
-        std::cerr << "Unknown error occurred while loading resources." << std::endl;
+        std::cerr << e.what() << std::endl;
+        TCHAR error_msg[512];
+        _stprintf_s(error_msg, _T("%s"), e.what());
+        MessageBox(hwnd, error_msg, _T("资源加载失败"), MB_OK | MB_ICONERROR);
         return -1;
     }
-    
 
-    HollowKatana::Animation animation;
-    animation.setInterval(500.0f);
-    animation.setLoop(true);
-    animation.setOnFinished([]() {
-        std::cout << "Animation finished!" << std::endl;
-    });
-    HollowKatana::Vector2 position(100.0f, 100.0f);    
-    animation.setPosition(position);
-    animation.addFrame(HollowKatana::ResourcesManager::getInstance().findImage("player_dead_right"), 6);
-    animation.reset();
+    const nanoseconds frame_duration(1'000'000'000 / FPS);
+    steady_clock::time_point last_tick = steady_clock::now();
 
-    auto last_time = std::chrono::steady_clock::now();
-    while (true) {
-        animation.onUpdate(FRAME_INTERVAL_US / 1000.0f);
+    ExMessage msg;
+    bool is_quit = false;
+
+    BeginBatchDraw();
+
+    while (!is_quit) {
+        while(peekmessage(&msg)) {
+            // Handle messages
+        }
+
+        steady_clock::time_point frame_start = steady_clock::now();
+        duration<float> delta = duration_cast<duration<float>>(frame_start - last_tick);
+
+        // Update game state
 
         cleardevice();
-        animation.onRender();
+        // Render game
+        drawBackground();
         FlushBatchDraw();
 
-        auto target_time = last_time + std::chrono::microseconds(FRAME_INTERVAL_US);
-        auto now_time = std::chrono::steady_clock::now();
-        if(target_time > now_time)
-            Sleep(static_cast<DWORD>(std::chrono::duration_cast<std::chrono::milliseconds>(target_time - now_time).count()));
-        last_time = target_time;
+        last_tick = frame_start;
+        nanoseconds sleep_duration = frame_duration - (steady_clock::now() - frame_start);
+        if (sleep_duration > nanoseconds::zero()) {
+            std::this_thread::sleep_for(sleep_duration);
+        }
     }
 
     EndBatchDraw();
-    timeEndPeriod(1);
 
     return 0;
 }
