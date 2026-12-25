@@ -16,8 +16,8 @@
 namespace HollowKatana {
 class Character {
 public:
-    Character() = default;
-    ~Character() = default;
+    Character();
+    ~Character();
 
     void decreaseHp(int value = 1);
 
@@ -62,8 +62,8 @@ protected:
     Timer timer_invulnerable_status_;   // 无敌状态计时器
     bool is_blink_invisible_ = false;   // 是否处于闪烁不可见状态
     // CollisionBox
-    std::unique_ptr<CollisionBox> hit_box_ = nullptr;   // 攻击碰撞盒
-    std::unique_ptr<CollisionBox> hurt_box_ = nullptr;   // 受击碰撞盒
+    std::shared_ptr<CollisionBox> hit_box_ = nullptr;   // 攻击碰撞盒
+    std::shared_ptr<CollisionBox> hurt_box_ = nullptr;   // 受击碰撞盒
     AnimationGroup* current_animation = nullptr;   // 当前角色动画
     std::unordered_map<std::string, std::unique_ptr<AnimationGroup>> animation_pool_;   // 角色动画池
 private:
