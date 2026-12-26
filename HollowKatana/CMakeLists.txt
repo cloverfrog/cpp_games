@@ -18,21 +18,21 @@ include_directories(src)
 add_executable(HollowKatana
     src/main.cpp
 
-    # src/character/character.cpp
-    # src/character/enemy.cpp
-    # src/character/player.cpp
+    src/character/character.cpp
+    src/character/enemy.cpp
+    src/character/player.cpp
 
-    # src/item/barb.cpp
-    # src/item/sword.cpp
+    src/item/barb.cpp
+    src/item/sword.cpp
 
-    # src/manager/bullet_time_manager.cpp
-    # src/manager/character_manager.cpp
-    # src/manager/collision_manager.cpp
+    src/manager/bullet_time_manager.cpp
+    src/manager/character_manager.cpp
+    src/manager/collision_manager.cpp
     src/manager/resources_manager.cpp
 
-    # src/state_machine/state_machine.cpp
-    # src/state_machine/state_node/enemy_state_node.cpp
-    # src/state_machine/state_node/player_state_nodes.cpp
+    src/state_machine/state_machine.cpp
+    src/state_machine/state_node/enemy_state_node.cpp
+    src/state_machine/state_node/player_state_nodes.cpp
 )
 
 target_link_libraries(HollowKatana
