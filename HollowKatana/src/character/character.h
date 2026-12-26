@@ -16,10 +16,13 @@
 namespace HollowKatana {
 class Character {
 public:
+    static constexpr float kFLOOR_Y = 620.f;   // 地板的竖直方向坐标
+    static constexpr float kGRAVITY = 980 * 2.f;   // 重力加速度，单位为像素/秒^2
+public:
     Character();
     ~Character();
 
-    void decreaseHp(int value = 1);
+    void decreaseHp();
 
     int getHp() const { return hp_; }
     void setPosition(const Vector2& position) { position_ = position; }
@@ -30,18 +33,18 @@ public:
     void setGravityEnabled(bool enabled) { enable_gravity_ = enabled; }
     const CollisionBox* getHitBox() const { return hit_box_.get(); }
     const CollisionBox* getHurtBox() const { return hurt_box_.get(); }
-    bool isOnFloor() const;
-    float GetFloorY() const;
+    bool isOnFloor() const { return position_.y >= kFLOOR_Y; };
+    float GetFloorY() const { return kFLOOR_Y; }
     void makeInvulnerable() {
         is_invulnerable_ = true;
         timer_invulnerable_status_.restart();
     }
 
-    virtual void onInput(const ExMessage& msg);
+    virtual void onInput(const ExMessage& /*msg*/) {}
     virtual void onUpdate(float delta);
     virtual void onRender() const;
 
-    virtual void onHurt();
+    virtual void onHurt() {}
     void switchState(const std::string& id);
     void setAnimation(const std::string& id);
 protected:
@@ -64,7 +67,7 @@ protected:
     // CollisionBox
     std::shared_ptr<CollisionBox> hit_box_ = nullptr;   // 攻击碰撞盒
     std::shared_ptr<CollisionBox> hurt_box_ = nullptr;   // 受击碰撞盒
-    AnimationGroup* current_animation = nullptr;   // 当前角色动画
+    AnimationGroup* current_animation_ = nullptr;   // 当前角色动画
     std::unordered_map<std::string, std::unique_ptr<AnimationGroup>> animation_pool_;   // 角色动画池
 private:
 };
