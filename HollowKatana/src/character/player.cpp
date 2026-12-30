@@ -147,4 +147,66 @@ Player::Player() {
 
 Player::~Player() = default;
 
+void Player::onInput(const ExMessage& msg) {
+    if(hp_ <= 0) return;
+    
+    switch(msg.message) {
+    case WM_KEYDOWN:
+        switch(msg.vkcode) {
+            case 0x41:   // A
+            case VK_LEFT:
+                is_left_key_down_ = true;
+                break;
+            case 0x44:   // D
+            case VK_RIGHT:
+                is_right_key_down_ = true;
+                break;
+            case 0x57:   // W
+            case VK_UP:
+            case VK_SPACE:
+                is_jump_key_down_ = true;
+                break;
+            case 0x53:   // S
+            case VK_DOWN:
+                is_roll_key_down_ = true;
+                break;
+        }
+        break;
+    case WM_KEYUP:
+        switch(msg.vkcode) {
+            case 0x41:   // A
+            case VK_LEFT:
+                is_left_key_down_ = false;
+                break;
+            case 0x44:   // D
+            case VK_RIGHT:
+                is_right_key_down_ = false;
+                break;
+            case 0x57:   // W
+            case VK_UP:
+            case VK_SPACE:
+                is_jump_key_down_ = false;
+                break;
+            case 0x53:   // S
+            case VK_DOWN:
+                is_roll_key_down_ = false;
+                break;
+        }
+        break;
+    case WM_LBUTTONDOWN:
+        is_attack_key_down_ = true;
+        updateAttackDir(msg.x, msg.y);
+        break;
+    case WM_LBUTTONUP:
+        is_attack_key_down_ = false;
+        break;
+    case WM_RBUTTONDOWN:
+        // TODO: 进入子弹时间
+        break;
+    case WM_RBUTTONUP:
+        // TODO: 退出子弹时间
+        break;
+    }
+}
+
 } // namespace HollowKatana
