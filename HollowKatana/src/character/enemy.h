@@ -7,7 +7,7 @@ namespace HollowKatana {
 class Enemy : public Character {
 public:
     Enemy() = default;
-    ~Enemy() override = default;
+    // ~Enemy() override = default;
 
 private:
 };

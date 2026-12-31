@@ -9,6 +9,7 @@
 #include "util.h"
 #include "animation.h"
 #include "manager/resources_manager.h"
+#include "character/player.h"
 
 using namespace std::chrono;
 using namespace HollowKatana;
@@ -29,7 +30,6 @@ static void drawBackground() {
 }
 
 int main() {
-
     HWND hwnd = initgraph(WIDTH, HEIGHT);
     SetWindowText(hwnd, _T("Hollow Katana"));
 
@@ -43,6 +43,8 @@ int main() {
         return -1;
     }
 
+    Player player;
+
     const nanoseconds frame_duration(1'000'000'000 / FPS);
     steady_clock::time_point last_tick = steady_clock::now();
 
@@ -54,15 +56,18 @@ int main() {
     while (!is_quit) {
         while(peekmessage(&msg)) {
             // Handle messages
+            player.onInput(msg);
         }
 
         steady_clock::time_point frame_start = steady_clock::now();
         duration<float> delta = duration_cast<duration<float>>(frame_start - last_tick);
 
         // Update game state
+        player.onUpdate(delta.count());
 
         cleardevice();
         // Render game
+        player.onRender();
         drawBackground();
         FlushBatchDraw();
 

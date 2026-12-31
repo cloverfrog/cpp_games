@@ -80,7 +80,7 @@ void Character::switchState(const std::string& id) {
 }
 
 void Character::setAnimation(const std::string& id) {
-    current_animation_ = animation_pool_[id].get();
+    current_animation_ = &animation_pool_[id];
 
     current_animation_->left.reset();
     current_animation_->right.reset();

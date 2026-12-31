@@ -82,7 +82,7 @@ public:
         timer_.onUpdate(delta);
     }
 
-    void onRender() {
+    void onRender() const {
         const Frame& frame = frame_list_[idx_frame_];
         Rect rect_dst = { (int)position_.x - frame.rect_src.w / 2,
             (anchor_mode_ == AnchorMode::Centered) ? (int)position_.y - frame.rect_src.h / 2 : (int)position_.y - frame.rect_src.h,

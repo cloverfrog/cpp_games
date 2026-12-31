@@ -62,7 +62,7 @@ private:
     Animation animation_slash_left_;
     Animation animation_slash_right_;
     AttackDir attack_dir_ = AttackDir::Right;   // 攻击方向
-    Animation* current_attack_animation_ = nullptr;   // 当前攻击动画
+    Animation* current_slash_animation_ = nullptr;   // 当前劈砍动画
 
     bool is_jump_vfx_visible_ = false;   // 跳跃特效是否可见
     Animation animation_jump_vfx_;   // 跳跃特效动画
