@@ -68,7 +68,7 @@ protected:
     std::shared_ptr<CollisionBox> hit_box_ = nullptr;   // ¹¥»÷Åö×²ºÐ
     std::shared_ptr<CollisionBox> hurt_box_ = nullptr;   // ÊÜ»÷Åö×²ºÐ
     AnimationGroup* current_animation_ = nullptr;   // µ±Ç°½ÇÉ«¶¯»­
-    std::unordered_map<std::string, std::unique_ptr<AnimationGroup>> animation_pool_;   // ½ÇÉ«¶¯»­³Ø
+    std::unordered_map<std::string, AnimationGroup> animation_pool_;   // ½ÇÉ«¶¯»­³Ø
 private:
 };
 } // namespace HollowKatana
