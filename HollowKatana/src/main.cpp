@@ -44,6 +44,8 @@ int main() {
     }
 
     Player player;
+    player.setAnimation("idle");
+    player.setPosition({ 250.f, 200.f });
 
     const nanoseconds frame_duration(1'000'000'000 / FPS);
     steady_clock::time_point last_tick = steady_clock::now();
@@ -67,8 +69,8 @@ int main() {
 
         cleardevice();
         // Render game
-        player.onRender();
         drawBackground();
+        player.onRender();
         FlushBatchDraw();
 
         last_tick = frame_start;
