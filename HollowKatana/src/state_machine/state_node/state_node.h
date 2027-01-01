@@ -8,7 +8,7 @@ public:
     virtual ~StateNode() = default;
 
     virtual void onEnter() { }
-    virtual void onUpdate(float delta) { }
+    virtual void onUpdate(float /*delta*/) { }
     virtual void onExit() { }
 
 private:

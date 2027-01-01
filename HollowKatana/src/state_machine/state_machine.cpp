@@ -23,4 +23,5 @@ void StateMachine::switchTo(const std::string& id) {
 
 void StateMachine::registerState(const std::string& id, std::unique_ptr<StateNode> state_node) {
     state_pool_[id] = std::move(state_node);
+}
 } // namespace HollowKatana
