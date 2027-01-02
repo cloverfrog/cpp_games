@@ -5,7 +5,7 @@
 #include <memory>
 #include <unordered_map>
 
-#include "graphics.h"
+#include <graphics.h>
 
 #include "vector2.h"
 #include "animation.h"
@@ -20,7 +20,7 @@ public:
     static constexpr float kGRAVITY = 980 * 2.f;   // 重力加速度，单位为像素/秒^2
 public:
     Character();
-    ~Character();
+    virtual ~Character();
 
     void decreaseHp();
 

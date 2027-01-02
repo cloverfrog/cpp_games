@@ -5,10 +5,9 @@
 #include <memory>
 #include <unordered_map>
 
-#include "graphics.h"
+#include <graphics.h>
 
 #include "base/singleton.h"
-#include "util.h"
 #include "atlas.h"
 
 namespace HollowKatana {

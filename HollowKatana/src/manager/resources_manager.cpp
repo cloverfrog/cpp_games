@@ -1,4 +1,6 @@
-#include "resources_manager.h"
+#include "manager/resources_manager.h"
+
+#include "util.h"
 
 namespace HollowKatana {
 namespace {

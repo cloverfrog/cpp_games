@@ -1,6 +1,6 @@
 #include <algorithm>
 
-#include "graphics.h"
+#include <graphics.h>
 
 #include "collision_manager.h"
 
