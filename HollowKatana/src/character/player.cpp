@@ -1,7 +1,5 @@
 #include "character/player.h"
 
-#include <cmath>
-
 #include "manager/resources_manager.h"
 
 namespace HollowKatana {
